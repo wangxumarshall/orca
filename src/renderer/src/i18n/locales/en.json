@@ -32821,6 +32821,17 @@
           }
         }
       },
+      "work-assistant": {
+        "name": "Work assistant",
+        "line": "Tracks your priorities and brings decisions back to you.",
+        "firstChat": "Choose a role, a private workspace and one question you want answered.",
+        "watches": "The sources and goals you choose",
+        "does": "Use only the role instructions and sources the owner selects. Cite the evidence, flag missing information and suggest the next step. Keep personal records out of shared conversations. Ask before saving decisions, changing shared files, sending messages or committing resources.",
+        "reports": "Privately here, in your language",
+        "needsSetup": "Choose an agent that supports approval. Review access and the first brief before enabling any schedules.",
+        "example1": "The deadline passed. I found no confirmation that the work was delivered.",
+        "example2": "The next step is to check the handoff with the owner."
+      },
       "followup": {
         "name": "Replies you owe",
         "line": "Reminds you of replies you still owe.",

@@ -2,6 +2,7 @@
 // template's package from this host's own catalog: the skills the owner kept, schedules turned off, and
 // a setup note offering its event automations and connectors in its first chat.
 import type { Bot } from '../../shared/bot-types'
+import { agentChatPermissionModes } from '../../shared/agent-launch/permissions/agent-chat-permission-support'
 import { BOT_OWN_SKILLS_FOLDER } from '../../shared/bots/bot-package'
 import { botTemplate, type BotTemplate } from '../../shared/bots/bot-templates'
 import type { BotCreateParams } from '../../shared/rpc-contract/bots-params'
@@ -68,8 +69,15 @@ export function botTemplateCreation(
     return { params, finish: async (bot) => bot }
   }
   const agent = params.agent ?? 'claude'
+  const permission = template.defaultPermission
   return {
-    params: { ...params, agent },
+    params: {
+      ...(permission && agentChatPermissionModes(agent)?.modes.includes(permission)
+        ? { permissionMode: permission }
+        : {}),
+      ...params,
+      agent
+    },
     origin: { templateId: template.id },
     finish: (bot) => applyBotPackage(deps, bot, templatePackage(template, fromTemplate.skills))
   }

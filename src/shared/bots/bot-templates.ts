@@ -66,6 +66,7 @@ export type BotTemplateEvent = {
 
 export type BotTemplate = {
   id: string
+  defaultPermission?: 'ask'
   category: BotTemplateCategory
   name: string
   /** One line: what a bot made from it does. */

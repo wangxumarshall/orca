@@ -64,6 +64,28 @@ export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
 
 export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
   {
+    id: 'work-assistant',
+    defaultPermission: 'ask',
+    category: 'personal',
+    name: 'Work assistant',
+    line: 'Tracks your priorities and brings decisions back to you.',
+    firstChat: 'Choose a role, a private workspace and one question you want answered.',
+    mascot: 'J1',
+    watches: 'The sources and goals you choose',
+    does: 'Use only the role instructions and sources the owner selects. Cite the evidence, flag missing information and suggest the next step. Keep personal records out of shared conversations. Ask before saving decisions, changing shared files, sending messages or committing resources.',
+    reports: 'Privately here, in your language',
+    connectors: [],
+    schedules: [],
+    events: [],
+    skills: ['status-brief'],
+    needsSetup:
+      'Choose an agent that supports approval. Review access and the first brief before enabling any schedules.',
+    example: [
+      'The deadline passed. I found no confirmation that the work was delivered.',
+      'The next step is to check the handoff with the owner.'
+    ]
+  },
+  {
     id: 'followup',
     category: 'personal',
     name: 'Replies you owe',

@@ -110,9 +110,10 @@ export function NewBotDialog({
   const hostBots = useHostBots(hostId)
   const name = typedName ?? (fromShare ? freeBotName(fromShare.review.bot.name, hostBots) : '')
   const menu = useNewBotAgentMenu(hostId, open)
-  // A bot from someone else's link starts on Ask, whatever the owner's chats do.
   const runnable = agentAskedBy ? botAgentChoices(menu.model, undefined, true) : undefined
-  const agentSetup = useBotAgentSetup(menu, hostId, initialSetup, fromShare && 'ask', runnable)
+  const template = botTemplate(proposal?.templateId)
+  const mode = fromShare ? 'ask' : template?.defaultPermission
+  const agentSetup = useBotAgentSetup(menu, hostId, initialSetup, mode, runnable)
   const [creating, setCreating] = useState(false)
   const createInFlight = useRef(false)
   const [submitted, setSubmitted] = useState(false)
@@ -134,7 +135,6 @@ export function NewBotDialog({
     (activeModal) => activeModal === 'bot-templates'
   )
   // From a template: what it comes with, its skills kept unless switched off; an older host takes the seed only.
-  const template = botTemplate(proposal?.templateId)
   const templatePackages = useBotHostHas(hostId, BOTS_TEMPLATES_RUNTIME_CAPABILITY)
   const [kept, setKept] = useState<ReadonlySet<BotTemplateSkill>>(
     () => new Set(template?.skills ?? [])
